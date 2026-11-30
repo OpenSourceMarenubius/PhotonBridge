@@ -2,11 +2,11 @@
 
 **Data through light.** An experimental screen-to-camera optical modem developed by **Mare Nubius Inc.**
 
-Target: 8 Mbps useful throughput (not yet demonstrated). Binary and eight-colour modulation, manual perspective alignment, CRC32 and repeated packets. No file data is sent over the network by the app. CRC is not authentication or encryption.
+Target: 8 Mbps useful throughput (not yet demonstrated). Binary and eight-colour modulation, automatic colour-coded fiducial tracking and perspective alignment, CRC32 and repeated packets. No file data is sent over the network by the app. CRC is not authentication or encryption.
 
 ## Try it
 
-Open the GitHub Pages deployment on two devices using HTTPS. Start at 40 × 20, binary, 5 Hz. Select Transmit on one and Receive on the other. Open the camera, match settings, and tap marker centres in sender order: top-left, top-right, bottom-right, bottom-left. Keep devices steady. Reset transfer before a new file.
+Open the GitHub Pages deployment on two devices using HTTPS. Start at 40 × 20, binary, 5 Hz. Select Transmit on one and Receive on the other. Open the camera, match settings, and keep all four coloured corner markers visible. Auto tracking is enabled by default and recalculates the perspective transform on each captured frame. If detection fails, disable Auto tracking and tap marker centres in sender order: top-left (red), top-right (green), bottom-right (blue), bottom-left (magenta). Update both devices to v0.2.0; older black-and-white markers are not automatically detected. Reset transfer before a new file.
 
 ## Deploy
 
@@ -14,7 +14,7 @@ Under Settings → Pages choose Deploy from a branch, main, / (root). Enable HTT
 
 ## Safety and limitations
 
-Rapidly changing patterns may trigger photosensitive reactions. Avoid use if susceptible. Physical camera performance is unverified. Manual alignment, CPU decoding, no FEC or automatic tracking.
+Rapidly changing patterns may trigger photosensitive reactions. Avoid use if susceptible. Physical camera performance is unverified. CPU decoding, no FEC, experimental automatic tracking. Strong perspective, blur, glare, small markers or colour distortion can prevent detection. The built-in digital self-test includes automatic marker detection; physical camera performance is unverified.
 
 ## Attribution and licence
 
