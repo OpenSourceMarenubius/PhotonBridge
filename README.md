@@ -19,3 +19,7 @@ Rapidly changing patterns may trigger photosensitive reactions. Avoid use if sus
 ## Attribution and licence
 
 Copyright © 2026 Mare Nubius Inc. Released under the MIT License. Retain the copyright and permission notice in copies or substantial portions. Please credit Photon Bridge by Mare Nubius Inc. in derivative projects; visible credit is appreciated, not an additional MIT condition.
+
+## v0.2.2 camera acquisition
+
+Default transmitter focus lead-in: 1 second (0, 3 and 6 seconds also available). Receiver meters the black and white calibration patches, adjusts exposure compensation where supported, and attempts automatic focus and exposure lock after stable CRC-valid reception. Lock now and Refocus / unlock provide manual overrides. Camera diagnostics distinguish reported manual settings from unavailable or unconfirmed controls. Physical camera validation is outstanding.
