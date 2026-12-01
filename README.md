@@ -23,3 +23,7 @@ Copyright © 2026 Mare Nubius Inc. Released under the MIT License. Retain the co
 ## v0.2.2 camera acquisition
 
 Default transmitter focus lead-in: 1 second (0, 3 and 6 seconds also available). Receiver meters the black and white calibration patches, adjusts exposure compensation where supported, and attempts automatic focus and exposure lock after stable CRC-valid reception. Lock now and Refocus / unlock provide manual overrides. Camera diagnostics distinguish reported manual settings from unavailable or unconfirmed controls. Physical camera validation is outstanding.
+
+## v0.2.9 — Forward error correction
+
+Both endpoints must select the same FEC mode and grid/modulation settings. Strong (default) uses interleaved extended Hamming (8,4), Balanced uses (16,11), and Off retains uncoded packets. The code covers the entire packet including its header and CRC. Each codeword corrects one bit error and detects two; larger errors may be miscorrected and are subject to packet CRC validation. Bit-plane interleaving distributes contiguous errors across codewords. This is not frame-erasure recovery or rolling-shutter correction. The nominal payload rate accounts for coding and packet header overhead but not repeated packets or frame losses. Physical camera performance is unverified. Synthetic tests recover a 24-consecutive-bit corruption in both modes and both modulations.
